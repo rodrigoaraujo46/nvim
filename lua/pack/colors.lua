@@ -1,6 +1,6 @@
 vim.pack.add({
 	{ src = "https://github.com/rose-pine/neovim" },
-	{ src = "https://github.com/norcalli/nvim-colorizer.lua" },
+	{ src = "https://github.com/catgoose/nvim-colorizer.lua" },
 })
 
 require("colorizer").setup()

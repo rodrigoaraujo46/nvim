@@ -18,8 +18,6 @@ lua_rose.normal.c.bg = ""
 lua_rose.normal.c.fg = colors.foam
 lua_rose.normal.a.gui = "bold"
 
-local initial_cwd = vim.fn.getcwd(-1, -1)
-
 require("lualine").setup({
 	options = {
 		theme = lua_rose,
