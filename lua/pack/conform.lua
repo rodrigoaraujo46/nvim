@@ -17,6 +17,7 @@ local options = {
 		lua = { "stylua" },
 		swift = { "swiftformat" },
 		yaml = { "yamlfmt" },
+		blade = { "blade-formatter" },
 		["_"] = { lsp_format = "fallback" },
 	},
 	format_on_save = true,
