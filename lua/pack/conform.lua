@@ -10,14 +10,18 @@ local options = {
 				GOFUMPT_SPLIT_LONG_LINES = "on",
 			},
 		},
+		php_cs_fixer = {
+			append_args = {
+				'--rules={"@PSR12":true,"braces_position":{"functions_opening_brace":"same_line","classes_opening_brace":"same_line","anonymous_functions_opening_brace":"same_line"}}',
+				"--allow-unsupported-php-version=yes",
+			},
+		},
 		["biome-check"] = { require_cwd = true },
 	},
 	formatters_by_ft = {
-		go = { "goimports", "gofumpt" },
+		php = { "php_cs_fixer", lsp_format = "fallback" },
+		go = { "gofumpt" },
 		lua = { "stylua" },
-		swift = { "swiftformat" },
-		yaml = { "yamlfmt" },
-		blade = { "blade-formatter" },
 		["_"] = { lsp_format = "fallback" },
 	},
 	format_on_save = true,

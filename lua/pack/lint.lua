@@ -3,8 +3,7 @@ vim.pack.add({ { src = "http://github.com/mfussenegger/nvim-lint" } })
 local lint = require("lint")
 lint.linters_by_ft = {
 	go = { "golangcilint" },
-	gitcommit = { "gitlint" },
-	swift = { "swiftlint" },
+	php = { "phpstan" },
 }
 
 vim.api.nvim_create_autocmd({ "BufRead", "InsertLeave", "BufWritePost" }, {
