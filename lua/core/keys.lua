@@ -34,7 +34,7 @@ vim.keymap.set("n", "<C-f>", function()
 		row = row,
 	})
 
-	vim.cmd("term haunt")
+	vim.cmd("term tfp")
 	vim.cmd("startinsert")
 
 	vim.api.nvim_create_autocmd("TermClose", {
@@ -45,4 +45,5 @@ vim.keymap.set("n", "<C-f>", function()
 			vim.api.nvim_buf_delete(buf, { force = true })
 		end,
 	})
-end, { desc = "Run haunt" })
+end, { desc = "Run tfp" })
+

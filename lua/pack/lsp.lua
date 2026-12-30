@@ -7,7 +7,10 @@ vim.pack.add({
 require("mason").setup()
 require("mason-lspconfig").setup()
 
-vim.lsp.config("html", { filetypes = { "html", "blade" } })
+vim.lsp.config("html", {
+	filetypes = { "html", "blade" },
+	settings = {
+		html = { format = { wrapLineLength = 0 } },
+	},
+})
 vim.lsp.config("bashls", { filetypes = { "bash", "sh", "zsh" } })
-
-vim.lsp.enable("sourcekit")

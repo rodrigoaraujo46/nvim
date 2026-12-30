@@ -11,10 +11,7 @@ local options = {
 			},
 		},
 		php_cs_fixer = {
-			append_args = {
-				'--rules={"@PSR12":true,"braces_position":{"functions_opening_brace":"same_line","classes_opening_brace":"same_line","anonymous_functions_opening_brace":"same_line"}}',
-				"--allow-unsupported-php-version=yes",
-			},
+			append_args = { "--config=" .. vim.fn.stdpath("config") .. "/php-cs-fixer.php" },
 		},
 		["biome-check"] = { require_cwd = true },
 	},
@@ -24,7 +21,8 @@ local options = {
 		lua = { "stylua" },
 		["_"] = { lsp_format = "fallback" },
 	},
-	format_on_save = true,
+	default_format_opts = { timeout_ms = 5000 },
+	format_on_save = false,
 }
 
 ---@param filetypes string[]
@@ -39,7 +37,6 @@ share_formatters({
 	"astro",
 	"css",
 	"graphql",
-	"html",
 	"javascript",
 	"javascriptreact",
 	"json",
