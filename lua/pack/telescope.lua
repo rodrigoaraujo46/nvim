@@ -11,7 +11,7 @@ require('telescope').load_extension('fzy_native')
 
 vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Fuzzy files" })
 
-vim.keymap.set("n", "<leader>fh", function()
+vim.keymap.set("n", "<leader>f.", function()
 	builtin.find_files({ hidden = true, no_ignore = true })
 end, { desc = "Fuzzy hidden files" })
 
