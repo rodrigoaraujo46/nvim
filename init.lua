@@ -1,4 +1,4 @@
 require("profiles")
 require("core")
-require("plugin")
+require("pack")
 require("profiles").load()

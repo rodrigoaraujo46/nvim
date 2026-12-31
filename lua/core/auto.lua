@@ -1,11 +1,13 @@
 vim.api.nvim_create_autocmd("TextYankPost", {
+	group = vim.api.nvim_create_augroup("animus_highlights", {}),
 	pattern = "*",
 	callback = function()
-		vim.highlight.on_yank({
+		vim.hl.on_yank({
 			higroup = "IncSearch",
 			timeout = 40,
 		})
 	end,
+	desc = "Highlight Yank",
 })
 
 vim.api.nvim_create_autocmd("BufWritePre", {

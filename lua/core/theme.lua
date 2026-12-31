@@ -40,9 +40,24 @@ local function parse_spec()
 	}
 end
 
+local function apply_colorscheme(colorscheme)
+	vim.o.background = "dark"
+	vim.cmd("highlight clear")
+	vim.cmd.colorscheme(colorscheme)
+	require("core.transparency").apply()
+	vim.api.nvim_exec_autocmds("ColorScheme", { modeline = false })
+	vim.cmd("redraw!")
+end
+
 function M.apply()
 	local theme = parse_spec()
 	if not theme then
+		if require("profiles").is_work() then
+			vim.pack.add({
+				{ src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
+			}, { confirm = false })
+			apply_colorscheme("rose-pine-moon")
+		end
 		return
 	end
 
@@ -64,12 +79,7 @@ function M.apply()
 		end
 	end
 
-	vim.o.background = "dark"
-	vim.cmd("highlight clear")
-	vim.cmd.colorscheme(theme.colorscheme)
-	require("core.transparency").apply()
-	vim.api.nvim_exec_autocmds("ColorScheme", { modeline = false })
-	vim.cmd("redraw!")
+	apply_colorscheme(theme.colorscheme)
 end
 
 -- Watch for Omarchy theme changes (omarchy-theme-set updates theme.name and

@@ -1,5 +1,6 @@
-vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]], { remap = true, desc = "Yank line to system clipboard" })
-vim.keymap.set("n", "<leader>Y", [["+Y]], { remap = true, desc = "Yank to system clipboard" })
+vim.keymap.set("n", "<leader><leader>", vim.cmd.source, { desc = "Source current file" })
+vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]], { desc = "Yank to system clip" })
+vim.keymap.set("n", "<leader>Y", [["+Y]], { desc = "Yank to system clip" })
 vim.keymap.set("v", "<leader>p", [["_dP]], { desc = "Paste and keep" })
 vim.keymap.set({ "n", "v" }, "<leader>d", '"_d', { desc = "Delete and keep" })
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move line up" })
@@ -17,3 +18,4 @@ vim.keymap.set(
 	[[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]],
 	{ desc = "Replace current word" }
 )
+

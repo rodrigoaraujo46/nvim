@@ -1,7 +1,9 @@
-vim.pack.add({ { src = "https://github.com/mfussenegger/nvim-lint" } })
+vim.pack.add({ "http://github.com/mfussenegger/nvim-lint" })
 
 local lint = require("lint")
-lint.linters_by_ft = {}
+lint.linters_by_ft = {
+	go = { "golangcilint" },
+}
 
 vim.api.nvim_create_autocmd({ "BufRead", "InsertLeave", "BufWritePost" }, {
 	group = vim.api.nvim_create_augroup("animus_lint", {}),
