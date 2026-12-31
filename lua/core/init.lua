@@ -1,0 +1,6 @@
+require("core.auto")
+require("core.diagnostic")
+require("core.global")
+require("core.keys")
+require("core.theme")
+require("core.transparency")

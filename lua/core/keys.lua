@@ -1,0 +1,19 @@
+vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]], { remap = true, desc = "Yank line to system clipboard" })
+vim.keymap.set("n", "<leader>Y", [["+Y]], { remap = true, desc = "Yank to system clipboard" })
+vim.keymap.set("v", "<leader>p", [["_dP]], { desc = "Paste and keep" })
+vim.keymap.set({ "n", "v" }, "<leader>d", '"_d', { desc = "Delete and keep" })
+vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move line up" })
+vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move line down" })
+vim.keymap.set("n", "J", "mzJ`z", { desc = "Join but cursor stays" })
+vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Down and center" })
+vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Up and center" })
+vim.keymap.set("n", "n", "nzzzv", { desc = "Match and center" })
+vim.keymap.set("n", "N", "Nzzzv", { desc = "Previous match and center" })
+vim.keymap.set("i", "<C-c>", "<Esc>", { desc = "Leave insert without interrupt" })
+vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true, desc = "Make file executable" })
+vim.keymap.set(
+	"n",
+	"<leader>s",
+	[[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]],
+	{ desc = "Replace current word" }
+)
